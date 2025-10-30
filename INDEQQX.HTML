@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Implementación de Pagos Electrónicos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 320px;
+            width: 100%;
+            max-width: 600px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .stat-card {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-[#003f5c] text-white p-8 text-center">
+        <h1 class="text-4xl font-bold">Análisis sobre la Implementación de Pagos Electrónicos</h1>
+        <p class="mt-2 text-lg">Resultados de la encuesta a clientes de Embotelladora AGA (Total de 479 encuestados)</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="introduction" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#003f5c] mb-4">El Panorama Actual de los Pagos</h2>
+                <p class="text-lg">Esta sección analiza qué tan familiarizados están los clientes con los métodos de pago electrónico y qué métodos utilizan actualmente con sus proveedores. Los resultados muestran una fuerte dependencia del efectivo, pero también una base de clientes con conocimiento digital, presentando una oportunidad clave para la modernización.</p>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-center mb-4">Familiaridad con Pagos Electrónicos</h3>
+                <div class="chart-container">
+                    <canvas id="familiarityChart"></canvas>
+                </div>
+                <p class="mt-4 text-center">Aunque un 44% está muy familiarizado, un 33% no tiene ninguna familiaridad, indicando una brecha de conocimiento que necesita ser atendida.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-center mb-4">Métodos de Pago Actuales a Proveedores</h3>
+                <div class="chart-container">
+                    <canvas id="currentMethodsChart"></canvas>
+                </div>
+                <p class="mt-4 text-center">El efectivo es el método dominante, usado por más del 85% de los clientes, lo que subraya el potencial de migrar transacciones a plataformas digitales.</p>
+            </div>
+        </div>
+
+        <section id="receptiveness" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#003f5c] mb-4">Receptividad hacia la Digitalización</h2>
+                <p class="text-lg">Aquí exploramos la actitud de los clientes hacia la idea de que AGA implemente pagos electrónicos y su disposición a adoptarlos. La mayoría muestra un claro interés, aunque la disposición a usar el sistema varía, lo que sugiere que una implementación cuidadosa y bien comunicada será fundamental para el éxito.</p>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-center mb-4">Interés en Pagos Electrónicos de AGA</h3>
+                <div class="chart-container">
+                    <canvas id="interestChart"></canvas>
+                </div>
+                <p class="mt-4 text-center">Un abrumador 74% de los clientes considera la implementación de pagos electrónicos como una buena o excelente idea.</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-center mb-4">Disposición a Utilizar el Nuevo Sistema</h3>
+                <div class="chart-container">
+                    <canvas id="dispositionChart"></canvas>
+                </div>
+                <p class="mt-4 text-center">El 62% está dispuesto o muy dispuesto a adoptar los pagos electrónicos, pero un 38% se muestra reacio, destacando la necesidad de abordar sus preocupaciones.</p>
+            </div>
+        </div>
+        
+        <section id="preferences" class="mb-12">
+             <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#003f5c] mb-4">Preferencias y Beneficios Percibidos</h2>
+                <p class="text-lg">Esta sección detalla qué tipo de pago electrónico prefieren los clientes y cuáles son las ventajas más valoradas. La transferencia bancaria (SPEI) es la opción preferida, y la seguridad emerge como el principal motivador para el cambio, un mensaje clave para la campaña de adopción.</p>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <div class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold text-center mb-4">Tipos de Pago Electrónico Preferidos</h3>
+                <div class="chart-container">
+                    <canvas id="preferredTypesChart"></canvas>
+                </div>
+            </div>
+            <div class="flex flex-col justify-around">
+                <div class="stat-card mb-4">
+                    <span class="text-5xl">🛡️</span>
+                    <h4 class="text-xl font-bold text-[#003f5c] mt-2">Mayor Seguridad</h4>
+                    <p class="text-3xl font-bold text-[#f95d6a]">59%</p>
+                    <p>Es la ventaja más valorada al no manejar efectivo.</p>
+                </div>
+                <div class="stat-card">
+                     <span class="text-5xl">⏱️</span>
+                    <h4 class="text-xl font-bold text-[#003f5c] mt-2">Comodidad y Ahorro de Tiempo</h4>
+                    <p class="text-3xl font-bold text-[#ff7c43]">26%</p>
+                    <p>La eficiencia es el segundo beneficio más importante.</p>
+                </div>
+            </div>
+        </div>
+
+        <section id="routes-analysis" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#003f5c] mb-4">Análisis por Ruta: ¿Quiénes están listos para el cambio?</h2>
+                <p class="text-lg">La disposición para adoptar pagos electrónicos varía significativamente entre las diferentes rutas de preventa. Rutas como la 4119 (<span class="font-semibold">Nivel Socioeconómico: A/B y C+</span>) muestran un alto nivel de preparación, mientras que otras como la 4167 (<span class="font-semibold">Nivel Socioeconómico: D+</span>) y 4003 (<span class="font-semibold">Nivel Socioeconómico: D+</span>) presentan mayor resistencia. Este análisis es clave para diseñar una estrategia de implementación por fases, comenzando por las áreas con mayor aceptación y adaptando el enfoque a las características socioeconómicas de cada ruta.</p>
+                <div class="mt-6 chart-container h-96 md:h-[500px] max-w-4xl">
+                     <canvas id="routesChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <section id="conclusion" class="mb-12">
+             <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#003f5c] mb-4">Conclusiones y Recomendaciones Estratégicas</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Principales Barreras</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start"><span class="text-2xl mr-3 text-[#d45087]">⚠️</span><span><strong>Falta de Confianza y Conocimiento:</strong> Un tercio de los clientes no está familiarizado con la tecnología y expresa desconfianza.</span></li>
+                            <li class="flex items-start"><span class="text-2xl mr-3 text-[#d45087]">💰</span><span><strong>Preferencia por el Efectivo:</strong> Existe una fuerte dependencia y preferencia por el manejo de efectivo, especialmente en ciertas rutas.</span></li>
+                            <li class="flex items-start"><span class="text-2xl mr-3 text-[#d45087]">🧾</span><span><strong>Preocupaciones Fiscales:</strong> El temor a un mayor escrutinio por parte del SAT es una barrera mencionada por algunos clientes.</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Recomendaciones Clave</h3>
+                         <ul class="space-y-4">
+                            <li class="flex items-start"><span class="text-2xl mr-3 text-[#665191]">🚀</span><span><strong>Implementación por Fases:</strong> Iniciar un programa piloto en las rutas con mayor disposición (ej. 4119) para generar casos de éxito.</span></li>
+                            <li class="flex items-start"><span class="text-2xl mr-3 text-[#665191]">📚</span><span><strong>Campaña de Educación:</strong> Desarrollar materiales claros y sencillos que expliquen los beneficios (especialmente seguridad) y el funcionamiento de los pagos electrónicos.</span></li>
+                            <li class="flex items-start"><span class="text-2xl mr-3 text-[#665191]">🔗</span><span><strong>Flexibilidad de Pago:</strong> Ofrecer un sistema híbrido que permita pagos electrónicos y en efectivo durante un período de transición para no alienar a los clientes reacios.</span></li>
+                             <li class="flex items-start"><span class="text-2xl mr-3 text-[#665191]">📱</span><span><strong>Foco en SPEI:</strong> Centrar la solución inicial en transferencias bancarias (SPEI), ya que es el método preferido y más confiable para la mayoría.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-8 border-t border-gray-200">
+                    <h3 class="text-2xl font-bold text-[#003f5c] mb-4">Generador de Estrategias de Adopción ✨</h3>
+                    <p class="text-lg mb-4">Utiliza la inteligencia artificial para generar ideas de estrategias de campaña de adopción de pagos electrónicos, basadas en los datos de la encuesta.</p>
+                    <button id="generateStrategiesBtn" class="bg-[#ff7c43] text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-[#ffa600] transition duration-300">
+                        Generar Ideas de Campaña ✨
+                    </button>
+                    <div id="loadingIndicator" class="mt-4 text-gray-600 hidden">Cargando ideas...</div>
+                    <div id="strategyOutput" class="mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200 hidden">
+                        <h4 class="text-xl font-semibold mb-2 text-[#665191]">Ideas de Estrategia:</h4>
+                        <ul id="strategyList" class="list-disc list-inside space-y-2 text-gray-700"></ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="text-center p-4 bg-gray-200">
+        <p>Infografía generada para Embotelladora AGA. Julio 2025.</p>
+    </footer>
+
+    <script>
+        const brilliantBlues = ['#003f5c', '#665191', '#d45087', '#f95d6a', '#ff7c43', '#ffa600'];
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(' ');
+            }
+            return label;
+        };
+
+        const wrapLabel = (label) => {
+            const max = 16;
+            if (label.length <= max) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).length > max) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine += (currentLine ? ' ' : '') + word;
+                }
+            });
+            lines.push(currentLine);
+            return lines;
+        };
+        
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('familiarityChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Muy familiarizado(a)', 'Algo familiarizado(a)', 'Poco familiarizado(a)', 'Nada familiarizado(a)'],
+                datasets: [{
+                    label: 'Familiaridad',
+                    data: [44.3, 17.5, 5.2, 33],
+                    backgroundColor: brilliantBlues,
+                    hoverOffset: 4
+                }]
+            },
+            options: commonOptions
+        });
+        
+        new Chart(document.getElementById('currentMethodsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Efectivo', ['Transferencias', 'bancarias'], ['Pagos con', 'tarjeta']],
+                datasets: [{
+                    label: 'Porcentaje de Uso',
+                    data: [86, 10, 4],
+                    backgroundColor: brilliantBlues.slice(0, 3),
+                }]
+            },
+            options: { 
+                ...commonOptions, 
+                indexAxis: 'y',
+                scales: {
+                    y: { // Categorical axis for horizontal bar charts
+                        categoryPercentage: 0.8,
+                        barPercentage: 0.9
+                    }
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('interestChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Opinión sobre la Implementación'],
+                datasets: [
+                    {
+                        label: 'Positiva (Buena/Excelente idea)',
+                        data: [74],
+                        backgroundColor: '#2f4b7c'
+                    },
+                    {
+                        label: 'Neutra (No estoy seguro/a)',
+                        data: [15],
+                        backgroundColor: '#ff7c43'
+                    },
+                     {
+                        label: 'Negativa (No me parece)',
+                        data: [11],
+                        backgroundColor: '#d45087'
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                indexAxis: 'y',
+                scales: { 
+                    x: { stacked: true }, 
+                    y: { 
+                        stacked: true,
+                        categoryPercentage: 0.8,
+                        barPercentage: 0.9
+                    } 
+                }
+            }
+        });
+
+        new Chart(document.getElementById('dispositionChart'), {
+            type: 'polarArea',
+            data: {
+                labels: ['Muy dispuesto', 'Dispuesto', 'Algo dispuesto', 'Poco dispuesto', 'Nada dispuesto'],
+                datasets: [{
+                    label: 'Disposición de Uso',
+                    data: [27, 35, 10, 15, 13],
+                    backgroundColor: brilliantBlues,
+                }]
+            },
+            options: commonOptions
+        });
+
+        const preferredLabels = [
+            wrapLabel('Transferencias bancarias (SPEI)'),
+            wrapLabel('Pagos con tarjeta (TPV o enlace)'),
+            wrapLabel('App móvil de la embotelladora'),
+            wrapLabel('Otros / Prefiere efectivo')
+        ];
+        new Chart(document.getElementById('preferredTypesChart'), {
+            type: 'bar',
+            data: {
+                labels: preferredLabels,
+                datasets: [{
+                    label: 'Preferencia de los Clientes (%)',
+                    data: [62, 19, 9, 10],
+                    backgroundColor: ['#003f5c', '#665191', '#d45087', '#ffa600'],
+                }]
+            },
+            options: { 
+                ...commonOptions, 
+                indexAxis: 'y',
+                scales: {
+                    y: { // Categorical axis for horizontal bar charts
+                        categoryPercentage: 0.8,
+                        barPercentage: 0.9
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('routesChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Ruta 4119', 'Ruta 4167', 'Ruta 4003', 'Ruta 4141', 'Ruta 4123'],
+                datasets: [
+                    {
+                        label: 'Dispuesto / Muy Dispuesto',
+                        data: [52, 26, 28, 48, 58],
+                        backgroundColor: '#2f4b7c',
+                    },
+                    {
+                        label: 'Poco / Nada Dispuesto',
+                        data: [48, 74, 72, 52, 42],
+                        backgroundColor: '#f95d6a',
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        stacked: true,
+                        ticks: {
+                            callback: function(value) { return value + '%' }
+                        }
+                    },
+                    y: {
+                        stacked: true,
+                        categoryPercentage: 0.8,
+                        barPercentage: 0.9
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                             title: tooltipTitleCallback,
+                             label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.x !== null) {
+                                    label += context.parsed.x + '%';
+                                    }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        document.getElementById('generateStrategiesBtn').addEventListener('click', async () => {
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const strategyOutput = document.getElementById('strategyOutput');
+            const strategyList = document.getElementById('strategyList');
+
+            loadingIndicator.classList.remove('hidden');
+            strategyOutput.classList.add('hidden');
+            strategyList.innerHTML = '';
+
+            const prompt = `Basado en los siguientes resultados de una encuesta sobre la implementación de pagos electrónicos para una embotelladora:
+- Interés general en la implementación: 74% positivo.
+- Método de pago actual dominante: Efectivo (>85%).
+- Tipo de pago electrónico preferido: Transferencias bancarias (SPEI) (62%).
+- Principal comodidad percibida: Mayor seguridad al no manejar efectivo (59%).
+- Principales barreras: Falta de confianza/conocimiento, preferencia por efectivo, preocupaciones fiscales (SAT).
+- Disposición de uso: 62% dispuesto/muy dispuesto, 38% poco/nada dispuesto.
+
+Genera 3-4 ideas de estrategias de campaña de adopción para pagos electrónicos dirigidas a los clientes minoristas, enfocándote en superar las barreras y resaltar los beneficios percibidos. Cada idea debe ser concisa y actionable.`;
+
+            try {
+                let chatHistory = [];
+                chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    const text = result.candidates[0].content.parts[0].text;
+                    const ideas = text.split('\n').filter(line => line.trim() !== '');
+                    ideas.forEach(idea => {
+                        const li = document.createElement('li');
+                        li.textContent = idea.replace(/^- /, ''); 
+                        strategyList.appendChild(li);
+                    });
+                    strategyOutput.classList.remove('hidden');
+                } else {
+                    strategyList.innerHTML = '<li>No se pudieron generar ideas en este momento. Por favor, inténtalo de nuevo.</li>';
+                    strategyOutput.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error al llamar a la API de Gemini:', error);
+                strategyList.innerHTML = '<li>Ocurrió un error al generar las ideas. Por favor, revisa la consola para más detalles.</li>';
+                strategyOutput.classList.remove('hidden');
+            } finally {
+                loadingIndicator.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
